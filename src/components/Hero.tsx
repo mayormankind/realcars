@@ -50,7 +50,7 @@ export default function Hero() {
               href="tel:07062002717"
               className="inline-flex items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900/60 px-7 py-3.5 text-sm font-semibold text-zinc-300 hover:text-white transition-all hover:bg-zinc-800 hover:border-zinc-500"
             >
-              Call Hotline
+              Call 0706 200 2717
             </a>
           </div>
         </motion.div>

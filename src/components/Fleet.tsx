@@ -1,11 +1,11 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { User, Layers } from "lucide-react";
-import { fleet } from "../utils/mockData";
+import { fleet, formatNaira } from "../utils/mockData";
 import type { FleetType } from "../utils/mockData";
 
 interface FleetProps {
-  onBookCar: (category: FleetType) => void;
+  onBookCar: (vehicleName: string) => void;
 }
 
 export default function Fleet({ onBookCar }: FleetProps) {
@@ -87,11 +87,11 @@ export default function Fleet({ onBookCar }: FleetProps) {
                   <td className="px-6 py-5 font-semibold text-zinc-300">{car.seats} Passengers</td>
                   <td className="px-6 py-5 text-zinc-400">{car.transmission}</td>
                   <td className="px-6 py-5">
-                    <span className="font-black text-red-400 text-lg">{car.rate}</span>
+                    <span className="font-black text-red-400 text-lg">{formatNaira(car.dailyRate)}/day</span>
                   </td>
                   <td className="px-6 py-5 text-right">
                     <button
-                      onClick={() => onBookCar(car.type)}
+                      onClick={() => onBookCar(car.name)}
                       className="inline-flex items-center justify-center rounded-md bg-zinc-900 border border-zinc-800 text-xs font-bold text-white px-4 py-2 hover:bg-red-500 hover:border-red-500 transition-all duration-200 cursor-pointer"
                     >
                       Book Now
@@ -138,10 +138,10 @@ export default function Fleet({ onBookCar }: FleetProps) {
               <div className="flex items-center justify-between gap-4 pt-4 border-t border-zinc-900">
                 <div className="flex flex-col">
                   <span className="text-[10px] uppercase tracking-wider text-zinc-500 font-bold">Daily Rate</span>
-                  <span className="text-lg font-black text-red-400">{car.rate}</span>
+                  <span className="text-lg font-black text-red-400">{formatNaira(car.dailyRate)}/day</span>
                 </div>
                 <button
-                  onClick={() => onBookCar(car.type)}
+                  onClick={() => onBookCar(car.name)}
                   className="rounded-lg bg-red-500 text-xs font-black text-white px-5 py-2.5 hover:bg-red-600 transition-colors shadow-md shadow-red-500/10 cursor-pointer"
                 >
                   Book Car
