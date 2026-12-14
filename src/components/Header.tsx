@@ -145,7 +145,7 @@ export default function Header() {
                   target="_blank"
                   rel="noreferrer"
                   className="p-3 bg-zinc-900 rounded-full text-emerald-400 hover:bg-emerald-500 hover:text-black transition-all"
-                  aria-label="WhatsApp"
+                  aria-label="WhatsApp 0903 994 4383"
                 >
                   <WhatsAppIcon className="w-5 h-5" />
                 </a>

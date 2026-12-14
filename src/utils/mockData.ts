@@ -16,7 +16,7 @@ export interface FleetItem {
   type: FleetType;
   seats: number;
   transmission: string;
-  rate: string;
+  dailyRate: number;
   tagline: string;
 }
 
@@ -74,7 +74,7 @@ export const fleet: FleetItem[] = [
     type: "Luxury",
     seats: 7,
     transmission: "Automatic",
-    rate: "₦95,000/day",
+    dailyRate: 95000,
     tagline: "Premium executive presence, ideal for delegations."
   },
   {
@@ -82,7 +82,7 @@ export const fleet: FleetItem[] = [
     type: "Economy",
     seats: 5,
     transmission: "Automatic",
-    rate: "₦42,000/day",
+    dailyRate: 42000,
     tagline: "Ultra-efficient metropolitan commuter, absolute reliability."
   },
   {
@@ -90,7 +90,7 @@ export const fleet: FleetItem[] = [
     type: "SUV",
     seats: 5,
     transmission: "Automatic",
-    rate: "₦60,000/day",
+    dailyRate: 60000,
     tagline: "Versatile crossover comfort, outstanding road visibility."
   },
   {
@@ -98,7 +98,7 @@ export const fleet: FleetItem[] = [
     type: "Luxury",
     seats: 5,
     transmission: "Automatic",
-    rate: "₦110,000/day",
+    dailyRate: 110000,
     tagline: "High-end elegance and athletic power, unmatched style."
   },
   {
@@ -106,7 +106,7 @@ export const fleet: FleetItem[] = [
     type: "Economy",
     seats: 5,
     transmission: "Automatic",
-    rate: "₦38,000/day",
+    dailyRate: 38000,
     tagline: "Sleek aerodynamic efficiency and modern cabin tech."
   },
 ];
@@ -128,3 +128,7 @@ export const faqs: FaqItem[] = [
       "We accommodate same-day bookings based on available garage slots. For premium categories like executive SUVs and luxury sedans, we highly recommend booking 24 to 48 hours in advance.",
   },
 ];
+
+export function formatNaira(amount: number): string {
+  return `₦${amount.toLocaleString("en-NG")}`;
+}

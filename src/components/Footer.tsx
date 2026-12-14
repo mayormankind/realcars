@@ -2,12 +2,10 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 // import { AnimatePresence, motion } from "framer-motion";
 import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
-import { 
-  WhatsAppIcon, 
-  InstagramIcon, 
-  FacebookIcon, 
-  TwitterIcon, 
-  LinkedInIcon,
+import {
+  WhatsAppIcon,
+  InstagramIcon,
+  FacebookIcon,
   HeadphonesIcon
 } from "./icons";
 
@@ -41,21 +39,27 @@ export default function Footer() {
               Premium car rental services offering luxury vehicles for self-drive, chauffeur services, and corporate rentals. Experience comfort and reliability.
             </p>
             
-            <a href="tel:07062002717" className="flex items-center gap-2 text-white font-semibold text-sm hover:text-red-500 transition-colors">
-              <Phone className="w-4 h-4 text-red-500" />
-              0706 200 2717
-            </a>
+            <div className="space-y-2">
+              <a href="tel:07062002717" className="flex items-center gap-2 text-white font-semibold text-sm hover:text-red-500 transition-colors">
+                <Phone className="w-4 h-4 text-red-500" />
+                Call: 0706 200 2717
+              </a>
+              <a href="https://wa.me/2349039944383" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-white font-semibold text-sm hover:text-emerald-400 transition-colors">
+                <WhatsAppIcon className="w-4 h-4 text-emerald-500" />
+                WhatsApp: 0903 994 4383
+              </a>
+            </div>
           </div>
 
           {/* Column 2: COMPANY */}
           <div className="space-y-4">
             <h3 className="text-xs uppercase font-extrabold tracking-widest text-white">Company</h3>
             <ul className="space-y-3 text-zinc-400">
-              <li><a className="hover:text-red-500 transition-colors" href="#about">About Us</a></li>
-              <li><a className="hover:text-red-500 transition-colors" href="#fleet">Our Fleet</a></li>
-              <li><a className="hover:text-red-500 transition-colors" href="#pricing">Pricing</a></li>
-              <li><a className="hover:text-red-500 transition-colors" href="#careers">Careers</a></li>
-              <li><a className="hover:text-red-500 transition-colors" href="#blog">Blog</a></li>
+              <li><a className="hover:text-red-500 transition-colors" href="#fleet">Our Fleet and Pricing</a></li>
+              <li><a className="hover:text-red-500 transition-colors" href="#services">Our Services</a></li>
+              <li><a className="hover:text-red-500 transition-colors" href="#quote">Book a Vehicle</a></li>
+              <li><a className="hover:text-red-500 transition-colors" href="#faq">FAQs</a></li>
+              <li><a className="hover:text-red-500 transition-colors" href="#contact">Contact Us</a></li>
             </ul>
           </div>
 
@@ -63,11 +67,11 @@ export default function Footer() {
           <div className="space-y-4">
             <h3 className="text-xs uppercase font-extrabold tracking-widest text-white">Services</h3>
             <ul className="space-y-3 text-zinc-400">
+              <li><a className="hover:text-red-500 transition-colors" href="#services">Luxury Car Hire</a></li>
               <li><a className="hover:text-red-500 transition-colors" href="#services">Self Drive</a></li>
-              <li><a className="hover:text-red-500 transition-colors" href="#services">Chauffeur Service</a></li>
-              <li><a className="hover:text-red-500 transition-colors" href="#services">Interstate Trips</a></li>
-              <li><a className="hover:text-red-500 transition-colors" href="#services">Airport Transfers</a></li>
-              <li><a className="hover:text-red-500 transition-colors" href="#services">Corporate Rentals</a></li>
+              <li><a className="hover:text-red-500 transition-colors" href="#services">Inter-state Trips</a></li>
+              <li><a className="hover:text-red-500 transition-colors" href="#services">Contract Driver</a></li>
+              <li><a className="hover:text-red-500 transition-colors" href="#services">Buy and Sell Cars</a></li>
             </ul>
           </div>
 
@@ -76,10 +80,9 @@ export default function Footer() {
             <h3 className="text-xs uppercase font-extrabold tracking-widest text-white">Help & Support</h3>
             <ul className="space-y-3 text-zinc-400">
               <li><a className="hover:text-red-500 transition-colors" href="#faq">FAQs</a></li>
-              <li><a className="hover:text-red-500 transition-colors" href="#booking">Booking Guide</a></li>
-              <li><a className="hover:text-red-500 transition-colors" href="#terms">Terms & Conditions</a></li>
-              <li><a className="hover:text-red-500 transition-colors" href="#privacy">Privacy Policy</a></li>
-              <li><a className="hover:text-red-500 transition-colors" href="#cancellation">Cancellation Policy</a></li>
+              <li><a className="hover:text-red-500 transition-colors" href="#quote">Book a Vehicle</a></li>
+              <li><a className="hover:text-red-500 transition-colors" href="tel:07062002717">Call: 0706 200 2717</a></li>
+              <li><a className="hover:text-emerald-400 transition-colors" href="https://wa.me/2349039944383" target="_blank" rel="noreferrer">WhatsApp: 0903 994 4383</a></li>
             </ul>
           </div>
 
@@ -93,7 +96,11 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-red-500 flex-shrink-0" />
-                <a href="tel:07062002717" className="hover:text-red-500 transition-colors">0706 200 2717</a>
+                <a href="tel:07062002717" className="hover:text-red-500 transition-colors">Call: 0706 200 2717</a>
+              </li>
+              <li className="flex items-center gap-2">
+                <WhatsAppIcon className="w-4 h-4 text-emerald-500 flex-shrink-0" />
+                <a href="https://wa.me/2349039944383" target="_blank" rel="noreferrer" className="hover:text-emerald-400 transition-colors">WhatsApp: 0903 994 4383</a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-red-500 flex-shrink-0" />
@@ -153,12 +160,6 @@ export default function Footer() {
                   <a href="https://facebook.com/realcarstransportmondial" target="_blank" rel="noreferrer" className="w-8 h-8 bg-zinc-900 rounded-lg flex items-center justify-center hover:bg-blue-500/20 hover:border-blue-500/40 border border-zinc-800 transition-all">
                     <FacebookIcon className="w-4 h-4 text-zinc-400 hover:text-blue-400" />
                   </a>
-                  <a href="#" target="_blank" rel="noreferrer" className="w-8 h-8 bg-zinc-900 rounded-lg flex items-center justify-center hover:bg-zinc-800 hover:border-zinc-700 border border-zinc-800 transition-all">
-                    <TwitterIcon className="w-4 h-4 text-zinc-400 hover:text-white" />
-                  </a>
-                  <a href="#" target="_blank" rel="noreferrer" className="w-8 h-8 bg-zinc-900 rounded-lg flex items-center justify-center hover:bg-blue-500/20 hover:border-blue-500/40 border border-zinc-800 transition-all">
-                    <LinkedInIcon className="w-4 h-4 text-zinc-400 hover:text-blue-400" />
-                  </a>
                 </div>
               </div>
               
@@ -171,7 +172,7 @@ export default function Footer() {
                 <WhatsAppIcon className="w-7 h-7 text-emerald-500" />
                 <div className="flex flex-col">
                   <span className="text-sm font-semibold">Chat on WhatsApp</span>
-                  <span className="text-[10px] text-zinc-400">Quick replies</span>
+                  <span className="text-[10px] text-zinc-400">0903 994 4383</span>
                 </div>
                 <ArrowRight className="w-4 h-4 text-white ml-auto" />
               </a>

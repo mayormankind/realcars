@@ -1,15 +1,16 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, User, Layers } from "lucide-react";
-import { fleet } from "../utils/mockData";
-import type { FleetType } from "../utils/mockData";
+import { fleet, formatNaira } from "../utils/mockData";
 
 interface FleetCarouselProps {
-  onBookCar: (category: FleetType) => void;
+  onBookCar: (vehicleName: string) => void;
 }
 
 const carImages: Record<string, string> = {
-  "Toyota Prado":    "/images/cars/toyota-prado.jpg",
+  // TODO: replace with a real Toyota Prado photo. The old toyota-prado.jpg
+  // shows a pickup truck, so the closest existing large SUV image is used for now.
+  "Toyota Prado":    "/images/cars/interstate-drive.png",
   "Toyota Corolla":  "/images/cars/toyota-corolla.jpg",
   "Honda CR-V":      "/images/cars/honda-crv.jpg",
   "Lexus RX 350":    "/images/cars/lexus-rx350.jpg",
@@ -47,7 +48,7 @@ export default function FleetCarousel({ onBookCar }: FleetCarouselProps) {
             <span className="text-xs uppercase font-extrabold tracking-widest text-red-500">Visual Gallery</span>
             <h2 className="text-3xl font-black tracking-tight sm:text-5xl">Explore Our Fleet</h2>
             <p className="text-zinc-400 text-sm leading-relaxed">
-              From executive sedans to rugged SUVs — a vehicle tailored to every journey and budget.
+              From executive sedans to rugged SUVs, a vehicle tailored to every journey and budget.
             </p>
           </div>
 
@@ -147,10 +148,10 @@ export default function FleetCarousel({ onBookCar }: FleetCarouselProps) {
                 <div className="flex items-center justify-between pt-3 border-t border-zinc-800">
                   <div className="flex flex-col">
                     <span className="text-[10px] uppercase tracking-wider text-zinc-500 font-bold">Daily Rate</span>
-                    <span className="text-lg font-black text-red-400">{car.rate}</span>
+                    <span className="text-lg font-black text-red-400">{formatNaira(car.dailyRate)}/day</span>
                   </div>
                   <button
-                    onClick={() => onBookCar(car.type)}
+                    onClick={() => onBookCar(car.name)}
                     className="rounded-lg bg-red-500 text-xs font-black text-white px-4 py-2 hover:bg-red-600 transition-colors shadow-md shadow-red-500/10 cursor-pointer"
                   >
                     Book Now

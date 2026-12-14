@@ -8,13 +8,12 @@ import Fleet from "./components/Fleet";
 import BookingForm from "./components/BookingForm";
 import Faq from "./components/Faq";
 import Footer from "./components/Footer";
-import type { FleetType } from "./utils/mockData";
 
 export default function App() {
-  const [bookingCategory, setBookingCategory] = useState<string>("");
+  const [selectedVehicle, setSelectedVehicle] = useState<string>("");
 
-  const handleBookCar = (category: FleetType) => {
-    setBookingCategory(category);
+  const handleBookCar = (vehicleName: string) => {
+    setSelectedVehicle(vehicleName);
     const bookingSection = document.getElementById("quote");
     if (bookingSection) {
       bookingSection.scrollIntoView({ behavior: "smooth" });
@@ -30,7 +29,7 @@ export default function App() {
         <Services />
         <FleetCarousel onBookCar={handleBookCar} />
         <Fleet onBookCar={handleBookCar} />
-        <BookingForm selectedCategory={bookingCategory} setSelectedCategory={setBookingCategory} />
+        <BookingForm selectedVehicle={selectedVehicle} setSelectedVehicle={setSelectedVehicle} />
         <Faq />
       </main>
       <Footer />
